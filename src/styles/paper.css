@@ -1,0 +1,107 @@
+/* PaperColor Reader - Core paper themes */
+
+html.papercolor-enabled {
+  color-scheme: light;
+}
+
+html.papercolor-enabled[data-papercolor-theme="ivory"] {
+  --pc-background: #f6f1e8;
+  --pc-surface: #fbf8f2;
+  --pc-text: #2b2a28;
+  --pc-muted: #625d55;
+  --pc-link: #5b6c8f;
+  --pc-border: #e2d9ca;
+}
+
+html.papercolor-enabled[data-papercolor-theme="sepia"] {
+  --pc-background: #efe3d3;
+  --pc-surface: #f7eddf;
+  --pc-text: #3b3028;
+  --pc-muted: #6a5d50;
+  --pc-link: #6a5d7b;
+  --pc-border: #d9c8b3;
+}
+
+html.papercolor-enabled[data-papercolor-theme="night"] {
+  color-scheme: dark;
+
+  --pc-background: #23201d;
+  --pc-surface: #2d2925;
+  --pc-text: #d8d1c7;
+  --pc-muted: #aaa092;
+  --pc-link: #9db1d1;
+  --pc-border: #48413a;
+}
+
+/* Main page background and default text */
+
+html.papercolor-enabled body {
+  background-color: var(--pc-background) !important;
+  color: var(--pc-text);
+}
+
+/* Common reading content */
+
+html.papercolor-enabled article,
+html.papercolor-enabled main,
+html.papercolor-enabled [role="main"] {
+  color: var(--pc-text);
+}
+
+html.papercolor-enabled article p,
+html.papercolor-enabled main p,
+html.papercolor-enabled article li,
+html.papercolor-enabled main li,
+html.papercolor-enabled article h1,
+html.papercolor-enabled article h2,
+html.papercolor-enabled article h3,
+html.papercolor-enabled main h1,
+html.papercolor-enabled main h2,
+html.papercolor-enabled main h3 {
+  color: var(--pc-text);
+}
+
+/* Links */
+
+html.papercolor-enabled article a,
+html.papercolor-enabled main a {
+  color: var(--pc-link);
+}
+
+/* Preserve media and interactive content */
+
+html.papercolor-enabled img,
+html.papercolor-enabled video,
+html.papercolor-enabled canvas,
+html.papercolor-enabled svg,
+html.papercolor-enabled iframe,
+html.papercolor-enabled picture,
+html.papercolor-enabled pre,
+html.papercolor-enabled code,
+html.papercolor-enabled input,
+html.papercolor-enabled textarea,
+html.papercolor-enabled select,
+html.papercolor-enabled button {
+  color-scheme: normal;
+}
+
+/* Focus mode: improve reading layout without hiding page controls */
+
+html.papercolor-focus article,
+html.papercolor-focus main,
+html.papercolor-focus [role="main"] {
+  max-width: 900px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html.papercolor-focus article p,
+html.papercolor-focus main p {
+  line-height: 1.8;
+  margin-bottom: 1.1em;
+}
+
+html.papercolor-focus article,
+html.papercolor-focus main {
+  letter-spacing: 0.01em;
+}

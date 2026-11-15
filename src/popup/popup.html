@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaperColor Reader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <h1>PaperColor</h1>
+          <p>Your reading space</p>
+        </div>
+      </div>
+      <span class="version">0.1.0</span>
+    </header>
+
+    <section class="control-row">
+      <div>
+        <h2>PaperColor Reader</h2>
+        <p>Apply your reading environment</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="themes-section">
+      <h2>Choose your paper</h2>
+      <p class="section-description">Select your reading atmosphere.</p>
+
+      <div class="theme-list">
+        <label class="theme-option">
+          <input type="radio" name="theme" value="ivory">
+          <span class="theme-preview ivory"></span>
+          <span class="theme-info">
+            <strong>Ivory Book</strong>
+            <small>Warm and natural</small>
+          </span>
+        </label>
+
+        <label class="theme-option">
+          <input type="radio" name="theme" value="sepia">
+          <span class="theme-preview sepia"></span>
+          <span class="theme-info">
+            <strong>Old Manuscript</strong>
+            <small>Classic sepia paper</small>
+          </span>
+        </label>
+
+        <label class="theme-option">
+          <input type="radio" name="theme" value="night">
+          <span class="theme-preview night"></span>
+          <span class="theme-info">
+            <strong>Night Paper</strong>
+            <small>Dark parchment</small>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="control-row focus-row">
+      <div>
+        <h2>Focus mode</h2>
+        <p>Distraction-free reading</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="focusMode">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <footer>
+      <span id="status">Loading preferences...</span>
+      <span>KERNELUME PROJECTS</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

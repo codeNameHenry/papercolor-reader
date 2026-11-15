@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PaperColor Reader",
+  "short_name": "PaperColor",
+  "description": "Turn your digital reading experience into a comfortable paper-like environment.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "action": {
+    "default_title": "PaperColor Reader",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/content.js"],
+      "css": ["src/styles/paper.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
