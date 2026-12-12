@@ -16,8 +16,10 @@
           <p>Your reading space</p>
         </div>
       </div>
-      <span class="version">0.1.0</span>
+      <span class="version">0.2.0</span>
     </header>
+
+    <p class="privacy-note">When enabled, PaperColor checks page text and colors locally to restyle the page. It does not send page data anywhere.</p>
 
     <section class="control-row">
       <div>
@@ -61,6 +63,15 @@
             <small>Dark parchment</small>
           </span>
         </label>
+
+        <label class="theme-option">
+          <input type="radio" name="theme" value="ancient">
+          <span class="theme-preview ancient"></span>
+          <span class="theme-info">
+            <strong>Ancient Mode</strong>
+            <small>Deep aged parchment</small>
+          </span>
+        </label>
       </div>
     </section>
 
@@ -72,6 +83,55 @@
       <label class="switch">
         <input type="checkbox" id="focusMode">
         <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="reading-style-section">
+      <h2>Reading style</h2>
+      <p class="section-description">Choose a typeface for Focus mode.</p>
+
+      <div class="reading-style-list">
+        <label class="reading-style-option">
+          <input type="radio" name="readingStyle" value="original">
+          <span class="reading-style-info">
+            <strong>Original</strong>
+            <small>Website font</small>
+          </span>
+        </label>
+
+        <label class="reading-style-option">
+          <input type="radio" name="readingStyle" value="book">
+          <span class="reading-style-info book-sample">
+            <strong>Book</strong>
+            <small>Classic serif</small>
+          </span>
+        </label>
+
+        <label class="reading-style-option">
+          <input type="radio" name="readingStyle" value="modern">
+          <span class="reading-style-info modern-sample">
+            <strong>Modern</strong>
+            <small>Clean sans-serif</small>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="reading-controls-section" aria-labelledby="reading-controls-title">
+      <h2 id="reading-controls-title">Reading controls</h2>
+      <p class="section-description">Adjust the reading area while Focus mode is active.</p>
+
+      <label class="range-control" for="textSize">
+        <span class="range-heading"><span>Text size</span><output id="textSizeValue" for="textSize">16 px</output></span>
+        <input id="textSize" type="range" min="14" max="24" step="1" value="16">
+      </label>
+      <label class="range-control" for="lineSpacing">
+        <span class="range-heading"><span>Line spacing</span><output id="lineSpacingValue" for="lineSpacing">1.75</output></span>
+        <input id="lineSpacing" type="range" min="1.4" max="2.2" step="0.05" value="1.75">
+      </label>
+      <label class="range-control" for="readingWidth">
+        <span class="range-heading"><span>Reading width</span><output id="readingWidthValue" for="readingWidth">820 px</output></span>
+        <input id="readingWidth" type="range" min="600" max="1000" step="10" value="820">
       </label>
     </section>
 

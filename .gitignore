@@ -1,21 +1,3 @@
-# Dependencies
-node_modules/
-
-# Environment and secrets
-.env
-.env.*
-!.env.example
-
-# Build output
 dist/
-build/
-
-# Logs
-*.log
-
-# Operating system files
+*.zip
 .DS_Store
-Thumbs.db
-
-# Editor settings
-.vscode/
