@@ -1,7 +1,12 @@
 const DEFAULT_SETTINGS = {
   enabled: true,
   theme: "ivory",
-  focusMode: false
+  focusMode: false,
+  readingStyle: "original",
+  textSize: 16,
+  lineSpacing: 1.75,
+  readingWidth: 820,
+  diagnosticsEnabled: false
 };
 
 chrome.runtime.onInstalled.addListener(async () => {

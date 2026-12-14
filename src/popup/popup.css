@@ -4,6 +4,8 @@
 
 body {
   width: 340px;
+  max-height: min(600px, 100vh);
+  overflow-y: auto;
   margin: 0;
   background: #f6f1e8;
   color: #2b2a28;
@@ -69,6 +71,17 @@ h1 {
   font-size: 11px;
 }
 
+.privacy-note {
+  margin-top: 14px;
+  padding: 9px 10px;
+  border-left: 3px solid #5b6c8f;
+  border-radius: 4px;
+  background: #fbf8f2;
+  color: #62594e;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
 .control-row {
   padding: 17px 0;
   margin-top: 18px;
@@ -105,6 +118,12 @@ h1 {
   background: #ffffff;
 }
 
+.theme-option:focus-within,
+.reading-style-option:focus-within {
+  outline: 2px solid #334564;
+  outline-offset: 2px;
+}
+
 .theme-option input {
   accent-color: #5b6c8f;
 }
@@ -127,6 +146,10 @@ h1 {
 
 .night {
   background: #23201d;
+}
+
+.ancient {
+  background: #c8b08d;
 }
 
 .theme-info {
@@ -156,9 +179,17 @@ h1 {
 }
 
 .switch input {
+  position: absolute;
+  inset: 0;
   width: 0;
   height: 0;
   opacity: 0;
+  cursor: pointer;
+}
+
+.switch input:focus-visible + .slider {
+  outline: 2px solid #334564;
+  outline-offset: 3px;
 }
 
 .slider {
@@ -202,4 +233,109 @@ footer {
 #status {
   font-size: 10px;
   letter-spacing: 0;
+}
+
+
+/* Reading style choices */
+.reading-style-section {
+  padding: 14px 0 5px;
+}
+
+.reading-style-section h2 {
+  font-size: 14px;
+}
+
+.reading-style-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.reading-style-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px 6px;
+  border: 1px solid #e2d9ca;
+  border-radius: 8px;
+  background: #fbf8f2;
+  cursor: pointer;
+}
+
+.reading-style-option:has(input:checked) {
+  border-color: #5b6c8f;
+  background: #ffffff;
+}
+
+.reading-style-option input {
+  margin: 2px 0 0;
+  accent-color: #5b6c8f;
+}
+
+.reading-style-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.reading-style-info strong {
+  font-size: 11px;
+}
+
+.reading-style-info small {
+  color: #71695f;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.book-sample {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.modern-sample {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.reading-controls-section {
+  padding: 14px 0 3px;
+}
+
+.reading-controls-section h2 {
+  font-size: 14px;
+}
+
+.range-control {
+  display: block;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.range-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.range-heading output {
+  color: #5b6c8f;
+  font-variant-numeric: tabular-nums;
+}
+
+.range-control input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 4px 0 0;
+  accent-color: #5b6c8f;
+  cursor: pointer;
+}
+
+.range-control input[type="range"]:focus-visible {
+  outline: 2px solid #5b6c8f;
+  outline-offset: 2px;
+  border-radius: 4px;
 }

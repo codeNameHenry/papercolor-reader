@@ -2,8 +2,13 @@
   "manifest_version": 3,
   "name": "PaperColor Reader",
   "short_name": "PaperColor",
-  "description": "Turn your digital reading experience into a comfortable paper-like environment.",
-  "version": "0.1.0",
+  "description": "Give web pages a softer paper-like reading theme, with optional focus controls.",
+  "version": "0.2.0",
+  "icons": {
+    "16": "assets/icons/papercolor-16.png",
+    "48": "assets/icons/papercolor-48.png",
+    "128": "assets/icons/papercolor-128.png"
+  },
   "permissions": [
     "storage"
   ],
@@ -12,12 +17,13 @@
   },
   "action": {
     "default_title": "PaperColor Reader",
+    "default_icon": "assets/icons/papercolor-16.png",
     "default_popup": "src/popup/popup.html"
   },
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["src/content/content.js"],
+      "js": ["src/content/intelligence.js", "src/content/content.js"],
       "css": ["src/styles/paper.css"],
       "run_at": "document_idle"
     }

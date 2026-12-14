@@ -1,25 +1,37 @@
-/* PaperColor Reader - Core paper themes */
+/* PaperColor Reader - Intelligent paper themes */
 
 html.papercolor-enabled {
   color-scheme: light;
+  background-color: var(--pc-background) !important;
 }
 
 html.papercolor-enabled[data-papercolor-theme="ivory"] {
-  --pc-background: #f6f1e8;
-  --pc-surface: #fbf8f2;
-  --pc-text: #2b2a28;
-  --pc-muted: #625d55;
-  --pc-link: #5b6c8f;
-  --pc-border: #e2d9ca;
+  --pc-background: #eee7da;
+  --pc-surface: #f3ecdf;
+  --pc-text: #29251f;
+  --pc-muted: #62594e;
+  --pc-link: #536580;
+  --pc-border: #ddd1bf;
 }
 
 html.papercolor-enabled[data-papercolor-theme="sepia"] {
-  --pc-background: #efe3d3;
-  --pc-surface: #f7eddf;
-  --pc-text: #3b3028;
-  --pc-muted: #6a5d50;
-  --pc-link: #6a5d7b;
-  --pc-border: #d9c8b3;
+  --pc-background: #e4d5bf;
+  --pc-surface: #ecdfcb;
+  --pc-text: #34291f;
+  --pc-muted: #62513f;
+  --pc-link: #69556f;
+  --pc-border: #cdb99d;
+}
+
+html.papercolor-enabled[data-papercolor-theme="ancient"] {
+  color-scheme: light;
+
+  --pc-background: #c8b08d;
+  --pc-surface: #d4bf9f;
+  --pc-text: #33271b;
+  --pc-muted: #5b4936;
+  --pc-link: #624a35;
+  --pc-border: #b49b78;
 }
 
 html.papercolor-enabled[data-papercolor-theme="night"] {
@@ -33,75 +45,99 @@ html.papercolor-enabled[data-papercolor-theme="night"] {
   --pc-border: #48413a;
 }
 
-/* Main page background and default text */
+/* Main reading environment */
 
 html.papercolor-enabled body {
   background-color: var(--pc-background) !important;
   color: var(--pc-text);
 }
 
-/* Common reading content */
+/* Automatically detected bright reading surfaces */
 
-html.papercolor-enabled article,
-html.papercolor-enabled main,
-html.papercolor-enabled [role="main"] {
-  color: var(--pc-text);
+html.papercolor-enabled [data-papercolor-surface="true"] {
+  background-color: var(--pc-surface) !important;
 }
 
-html.papercolor-enabled article p,
-html.papercolor-enabled main p,
-html.papercolor-enabled article li,
-html.papercolor-enabled main li,
-html.papercolor-enabled article h1,
-html.papercolor-enabled article h2,
-html.papercolor-enabled article h3,
-html.papercolor-enabled main h1,
-html.papercolor-enabled main h2,
-html.papercolor-enabled main h3 {
-  color: var(--pc-text);
+/* Automatically detected neutral text */
+
+html.papercolor-enabled [data-papercolor-text="true"] {
+  color: var(--pc-text) !important;
 }
 
 /* Links */
 
-html.papercolor-enabled article a,
-html.papercolor-enabled main a {
-  color: var(--pc-link);
+html.papercolor-enabled [data-papercolor-link="true"] {
+  color: var(--pc-link) !important;
 }
 
-/* Preserve media and interactive content */
+/* Subtle borders */
 
-html.papercolor-enabled img,
-html.papercolor-enabled video,
-html.papercolor-enabled canvas,
-html.papercolor-enabled svg,
-html.papercolor-enabled iframe,
-html.papercolor-enabled picture,
-html.papercolor-enabled pre,
-html.papercolor-enabled code,
-html.papercolor-enabled input,
-html.papercolor-enabled textarea,
-html.papercolor-enabled select,
-html.papercolor-enabled button {
-  color-scheme: normal;
+html.papercolor-enabled [data-papercolor-border="true"] {
+  border-color: var(--pc-border) !important;
 }
 
-/* Focus mode: improve reading layout without hiding page controls */
+/* Focus mode: intelligently selected reading area */
 
-html.papercolor-focus article,
-html.papercolor-focus main,
-html.papercolor-focus [role="main"] {
-  max-width: 900px;
+html.papercolor-focus [data-papercolor-reading-area="true"] {
+  max-width: var(--pc-reading-width, 820px) !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
-html.papercolor-focus article p,
-html.papercolor-focus main p {
-  line-height: 1.8;
-  margin-bottom: 1.1em;
+/* Give text a comfortable book-like rhythm */
+
+html.papercolor-focus
+[data-papercolor-reading-area="true"] p,
+html.papercolor-focus
+[data-papercolor-reading-area="true"] li,
+html.papercolor-focus
+[data-papercolor-reading-area="true"] blockquote {
+  font-size: var(--pc-text-size, 16px);
+  line-height: var(--pc-line-spacing, 1.75);
+  margin-bottom: 1.15em;
 }
 
-html.papercolor-focus article,
-html.papercolor-focus main {
-  letter-spacing: 0.01em;
+html.papercolor-focus
+[data-papercolor-reading-area="true"] :is(dt, dd, figcaption, summary) {
+  font-size: var(--pc-text-size, 16px);
+  line-height: var(--pc-line-spacing, 1.75);
+}
+
+/* Improve the reading character without changing controls */
+
+html.papercolor-focus
+[data-papercolor-reading-area="true"] {
+  letter-spacing: 0.008em;
+}
+
+/* Book: a traditional serif reading typeface. */
+html.papercolor-focus[data-papercolor-reading-style="book"]
+[data-papercolor-reading-area="true"]
+:is(p, li, blockquote, h1, h2, h3, h4, h5, h6, dt, dd, th, td, figcaption, summary) {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Modern: a clean sans-serif reading typeface. */
+html.papercolor-focus[data-papercolor-reading-style="modern"]
+[data-papercolor-reading-area="true"]
+:is(p, li, blockquote, h1, h2, h3, h4, h5, h6, dt, dd, th, td, figcaption, summary) {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Original deliberately adds no font override. */
+
+
+/* Keep headings clear and visually connected to the content */
+
+html.papercolor-focus
+[data-papercolor-reading-area="true"] h1,
+html.papercolor-focus
+[data-papercolor-reading-area="true"] h2,
+html.papercolor-focus
+[data-papercolor-reading-area="true"] h3,
+html.papercolor-focus
+[data-papercolor-reading-area="true"] h4 {
+  line-height: 1.25;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
 }
